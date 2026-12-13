@@ -62,6 +62,21 @@ Details: [docs/ARCHITEKTUR.md](docs/ARCHITEKTUR.md), Fahrplan: [docs/FAHRPLAN.md
   das Originalprogramm. Nichts davon liegt hier bei. Für `matching` muss der Compiler vorher bestimmt sein, siehe
   nächster Abschnitt.
 
+## Sicherheit
+
+Die Agenten arbeiten unbeaufsichtigt, oft über Stunden:
+
+- **opencode** startet jede Sitzung mit `opencode run --auto`. Rückfragen zu Rechten werden dabei automatisch bejaht:
+  Das Modell darf alle Befehle ausführen und alle Dateien ändern, auf die der Benutzer Zugriff hat. Läufe deshalb
+  unter einem eigenen Benutzer, in einem Container oder einer VM starten, und die Rechte zusätzlich in der
+  `opencode.json` des Projekts einschränken.
+- **Claude Code** (Frontier-Stufe) läuft mit einer engen Freigabeliste: Lesen, Schreiben nur in den Arbeitsordnern,
+  nur die `make`-Ziele des Prüfers, kein Commit, kein Netz (`harness/claude_code.py`). Alles andere wird verweigert.
+- Die Dashboards haben keine Anmeldung. Sie lauschen standardmäßig nur auf `127.0.0.1`; eine weitere Adresse nur im
+  eigenen Netz freigeben.
+- Nur Programme rekonstruieren, an denen man die nötigen Rechte hat. Auch rekonstruierter Quelltext unterliegt den
+  Rechten am Original.
+
 ## Byte-genau: zuerst den Compiler bestimmen
 
 Die Variante `matching` vergleicht, was der Compiler aus dem rekonstruierten Quelltext macht, Byte für Byte mit dem
