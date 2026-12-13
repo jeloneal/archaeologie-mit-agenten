@@ -1,0 +1,41 @@
+# Pool of Radiance (DOS v1.3, Turbo Pascal 6.0): erster Adapter (M1), Vergleich mit Arm 1 des Bench.
+# Beispiel: checkout und modell an das eigene Setup anpassen (Arbeitsstand von werkzeuge/tp6_checkout.sh,
+# Modellname wie in der eigenen opencode-Konfiguration). Spieldateien und Compiler gehören nicht ins Repo.
+# Wird ab M1 vom Aufseher gelesen; Werte aus docs/ERKENNTNISSE.md.
+
+[projekt]
+name = "pool-of-radiance"
+variante = "matching"
+adapter = "dos_tp6"
+einheiten = ["ovl28", "ovl04", "ovl16"]   # die 41 Routinen des Bench
+# Checkout mit der Werkzeugkette des Projekts (make packet/match). Eigener Branch, nicht die Bench-Worktrees.
+checkout = "~/pfad/zum/checkout"
+
+[[stufe]]
+name = "local"
+harness = "opencode"
+modell = "llamacpp/qwen4-35b-a3b"     # lokales Modell über opencode, hier Qwen4-35B-A3B in llama.cpp
+time_budget_s = 7200          # 120 min: CureWounds brauchte 78 min, 60 min reichten nie
+max_attempts = 2
+budget_counts = false
+max_budget_endings = 2
+
+[[stufe]]
+name = "frontier"
+# Claude Code mit Abo-Login (claude -p, kein API-Schlüssel): zählt gegen die Abo-Limits, nicht pro Token.
+# Kosten sind Schätzungen zum Listenpreis (total_cost_usd) und dienen als Bremse für das Kontingent.
+harness = "claude_code"
+modell = "claude-opus-5-5"
+effort = "high"
+time_budget_s = 3600
+max_attempts = 1
+cost_budget = 5.0             # --max-budget-usd je Sitzung (Schätzung)
+daily_cost_cap = 25.0         # Summe der Schätzungen je Kalendertag
+fenster = "23:00-07:00"       # nachts, damit das Kontingent tagsüber frei bleibt
+max_per_24h = 6
+
+[[stufe]]
+name = "human"
+human = true
+time_budget_s = 0
+max_attempts = 0
