@@ -16,6 +16,7 @@ from ..core.interfaces import ABBRUCH, Session
 from ..core.model import Ending, Task, Tier
 
 # Der Anbieter verweigert die Sitzung: kein Versuch des Modells (opencode beendet sich dann trotzdem mit 0).
+# Übernommen aus poolrad-decomp, tools/agent/worker.py (MIT, siehe LICENSE), um drei Muster erweitert.
 PROVIDER_ERROR = re.compile(r"exceed your available credits|insufficient credits|insufficient_quota|"
                             r"credit balance is too low|payment required|Model unavailable|ECONNREFUSED|"
                             r"fetch failed", re.I)
@@ -247,6 +248,7 @@ def session_wait(command: str, sid: str, ab_s: float = 15.0) -> float:
         return warten
 
 
+# Übernommen aus poolrad-decomp, tools/agent/worker.py (MIT, siehe LICENSE); Befehlsname als Parameter.
 def session_cost(command: str, sid: str) -> float | None:
     """Was opencode für die Sitzung meldet (bei lokalen Modellen 0), oder None."""
     try:

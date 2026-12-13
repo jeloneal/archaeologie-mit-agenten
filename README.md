@@ -139,7 +139,17 @@ uv run archaeologie stand projekte/pool-of-radiance/laeufe/versuche.jsonl    # A
 
 Laufdaten (Protokoll, Sitzungslogs, Entwürfe) liegen unter `projekte/<name>/laeufe/` und werden nicht eingecheckt.
 
+## Herkunft und Dank
+
+Den Anstoß gab [poolrad-decomp](https://github.com/episcopus/poolrad-decomp), die byte-genaue Dekompilierung von
+*Pool of Radiance* (DOS) in Turbo Pascal 6.0 durch KI-Agenten, mit einer Artikelreihe unter
+[anonymousformula.com/poolrad](https://anonymousformula.com/poolrad/). Der erste Lauf dieses Setups war ein Vergleich
+auf jenem Projekt; was dabei auffiel, steht in [docs/ERKENNTNISSE.md](docs/ERKENNTNISSE.md) und hat die Grundsätze oben
+geprägt. Der Adapter `dos_tp6` und `werkzeuge/tp6_checkout.sh` arbeiten auf einem Checkout von poolrad-decomp und nutzen
+dessen `make`-Ziele. Zwei kleine Stücke in `harness/opencode.py` sind von dort übernommen (MIT, Hinweis in
+[`LICENSE`](LICENSE)).
+
 ## Lizenz
 
-MIT, siehe [`LICENSE`](LICENSE). Die Lizenz gilt für dieses Gerüst, nicht für Programme, die damit rekonstruiert
+MIT, siehe [`LICENSE`](LICENSE); dort steht auch der Hinweis zu den aus poolrad-decomp übernommenen Teilen. Die Lizenz gilt für dieses Gerüst, nicht für Programme, die damit rekonstruiert
 werden: Deren Rechte richten sich nach dem jeweiligen Original.
